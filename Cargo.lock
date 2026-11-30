@@ -688,9 +688,9 @@ dependencies = [
 
 [[package]]
 name = "aws-sdk-glue"
-version = "1.190.0"
+version = "1.191.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50ea9bedab541a297e3b6c1a6424efc5ec7706a464908fc106ee08ee6d1b59cf"
+checksum = "7446279dc8e37bc91a86113e8755b39a3995bdaec5b60638e11e81ed8326c715"
 dependencies = [
  "arc-swap",
  "aws-credential-types",
