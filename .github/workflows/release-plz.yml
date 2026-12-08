@@ -41,7 +41,7 @@ jobs:
       - name: Install release-plz
         uses: taiki-e/install-action@v2
         with:
-          tool: release-plz@0.3.174
+          tool: release-plz@0.5.0
 
       - name: Run release-plz release-pr
         env:
@@ -85,7 +85,7 @@ jobs:
       - name: Install release-plz
         uses: taiki-e/install-action@v2
         with:
-          tool: release-plz@0.3.174
+          tool: release-plz@0.5.0
 
       - name: Run release-plz release (tags only; GitHub release handled by binaries workflow)
         env:
