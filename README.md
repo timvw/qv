@@ -44,7 +44,7 @@ For more examples consult our [Usage examples](Usage.md).
   - [Parquet](https://parquet.apache.org/)
   - [Avro](https://avro.apache.org/)
   - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
-  - [NDJSON](http://ndjson.org/)
+  - [NDJSON](https://github.com/ndjson/ndjson-spec)
 * Supported storage systems:
   - local file system
   - [S3](https://aws.amazon.com/s3/) and S3-compatible storage, including
