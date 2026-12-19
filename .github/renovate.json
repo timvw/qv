@@ -27,9 +27,9 @@
       "automerge": true
     },
     {
-      "description": "iceberg-rust and datafusion-iceberg are pinned to git revs that must stay in sync (datafusion-iceberg pins iceberg-rust itself). Update them by hand until both publish releases. Match on depName: for git dependencies the packageName is the repository URL, so a packageName pattern never matches.",
+      "description": "iceberg-rust, datafusion-iceberg and delta-rs are pinned to git revs that must stay on the same DataFusion/arrow line (datafusion-iceberg pins iceberg-rust itself). Update them by hand until they publish releases. Match on depName: for git dependencies the packageName is the repository URL, so a packageName pattern never matches.",
       "matchManagers": ["cargo"],
-      "matchDepNames": ["/^iceberg/"],
+      "matchDepNames": ["/^iceberg/", "deltalake"],
       "matchUpdateTypes": ["digest"],
       "enabled": false
     }

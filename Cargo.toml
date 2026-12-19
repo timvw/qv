@@ -26,18 +26,22 @@ aws-types = "1.6.0"
 aws-credential-types = "1.3.0"
 chrono = "0.4.45"
 clap = { version = "4.6.6", features = ["derive"] }
-datafusion = { version = "55.3.0", features = ["avro"] }
-deltalake = { version = "1.1.2", default-features = false, features = ["datafusion-ext", "s3", "gcs"] }
+datafusion = { version = "56.0.0", features = ["avro"] }
+# Temporarily pinned to git: no deltalake release supports DataFusion 56 yet (1.1.x is on
+# DataFusion 55; delta-rs main, the upcoming 2.0.0, is on DataFusion 56 / arrow 60 / object_store 0.14).
+# Switch back to crates.io once deltalake 2.0.0 is published.
+deltalake = { git = "https://github.com/delta-io/delta-rs", rev = "277df4f31da717a097c77ad1b02338eab353fe22", default-features = false, features = ["datafusion-ext", "s3", "gcs"] }
 futures = "0.3.34"
-# Temporarily pinned to git: no iceberg release supports DataFusion 55 yet; the DataFusion
-# integration moved to apache/datafusion-iceberg, which pins iceberg-rust at this same rev.
+# Temporarily pinned to git: no iceberg release supports DataFusion 56 yet; the DataFusion
+# integration moved to apache/datafusion-iceberg, which pins iceberg-rust at this same rev
+# (see iceberg-rust in its Cargo.toml). Bump both together.
 # Switch back to crates.io releases once both are published.
-iceberg = { git = "https://github.com/apache/iceberg-rust", rev = "5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3" }
-iceberg-catalog-glue = { git = "https://github.com/apache/iceberg-rust", rev = "5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3" }
-iceberg-catalog-rest = { git = "https://github.com/apache/iceberg-rust", rev = "5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3" }
-iceberg-datafusion = { git = "https://github.com/apache/datafusion-iceberg", rev = "893b2561deab66ee4d9f9bf8b6c0c849635305b8" }
-iceberg-storage-opendal = { git = "https://github.com/apache/iceberg-rust", rev = "5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3", default-features = false, features = ["opendal-fs", "opendal-s3", "opendal-gcs"] }
-object_store = { version = "0.13.2", features = ["aws", "gcp"] }
+iceberg = { git = "https://github.com/apache/iceberg-rust", rev = "0c6e6b64a8963ca21d4646352a242771aa2dfa52" }
+iceberg-catalog-glue = { git = "https://github.com/apache/iceberg-rust", rev = "0c6e6b64a8963ca21d4646352a242771aa2dfa52" }
+iceberg-catalog-rest = { git = "https://github.com/apache/iceberg-rust", rev = "0c6e6b64a8963ca21d4646352a242771aa2dfa52" }
+iceberg-datafusion = { git = "https://github.com/apache/datafusion-iceberg", rev = "35c5a9a9a92b0964db9ecae7a61e2f790036e796" }
+iceberg-storage-opendal = { git = "https://github.com/apache/iceberg-rust", rev = "0c6e6b64a8963ca21d4646352a242771aa2dfa52", default-features = false, features = ["opendal-fs", "opendal-s3", "opendal-gcs"] }
+object_store = { version = "0.14.2", features = ["aws", "gcp"] }
 openssl = { version = "0.10.81", optional = true }
 regex = "1.13.1"
 tokio = { version = "1.53.1", features = ["macros", "rt", "rt-multi-thread", "sync", "parking_lot"] }
