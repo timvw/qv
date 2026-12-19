@@ -38,7 +38,7 @@ use iceberg_catalog_glue::{
 use iceberg_catalog_rest::{
     RestCatalogBuilder, REST_CATALOG_PROP_URI, REST_CATALOG_PROP_WAREHOUSE,
 };
-use iceberg_datafusion::IcebergStaticTableProvider;
+use iceberg_datafusion::IcebergTableProvider;
 use iceberg_storage_opendal::OpenDalResolvingStorageFactory;
 use object_store::aws::{AmazonS3, AmazonS3Builder};
 use object_store::gcp::{GoogleCloudStorage, GoogleCloudStorageBuilder};
@@ -56,7 +56,7 @@ enum InputSource {
         location: String,
         file_format: Option<Arc<dyn FileFormat>>,
     },
-    Iceberg(IcebergTable),
+    Iceberg(Box<IcebergTable>),
 }
 
 #[tokio::main]
@@ -73,7 +73,7 @@ async fn main() -> Result<()> {
 
     let (data_path, file_format) = match input {
         InputSource::Iceberg(table) => {
-            let table = build_iceberg_provider(table, args.at.as_ref()).await?;
+            let table = build_iceberg_provider(*table, args.at.as_ref()).await?;
             return run_query(&ctx, &args, table).await;
         }
         InputSource::Path {
@@ -247,7 +247,7 @@ async fn resolve_input(path: &str, args: &Args, sdk_config: &SdkConfig) -> Resul
     if is_iceberg_glue_table(&table) {
         let table =
             load_glue_iceberg_table(table, &database_name, &table_name, args, sdk_config).await?;
-        return Ok(InputSource::Iceberg(table));
+        return Ok(InputSource::Iceberg(Box::new(table)));
     }
 
     let sd = table.storage_descriptor().ok_or_else(|| {
@@ -284,7 +284,7 @@ async fn load_rest_catalog_table(
     let ident = parse_table_ident(table_name)?;
     let table = catalog.load_table(&ident).await.map_err(iceberg_error)?;
 
-    Ok(InputSource::Iceberg(table))
+    Ok(InputSource::Iceberg(Box::new(table)))
 }
 
 fn parse_catalog_properties(
@@ -650,9 +650,9 @@ async fn build_iceberg_provider(
         .ok_or_else(|| {
             DataFusionError::Execution(format!("Iceberg table has no snapshot at or before {at}"))
         })?;
-        IcebergStaticTableProvider::try_new_from_table_snapshot(table.clone(), snapshot_id)?
+        IcebergTableProvider::from_table(table.clone(), Some(snapshot_id))?
     } else {
-        IcebergStaticTableProvider::try_new_from_table(table)?
+        IcebergTableProvider::from_table(table, None)?
     };
     Ok(Arc::new(provider))
 }
